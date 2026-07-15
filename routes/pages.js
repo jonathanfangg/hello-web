@@ -46,4 +46,11 @@ router.get("/entries/:id", (req, res) => {
   res.render("entry", { entry });
 });
 
+router.post("/entries", (req, res) => {
+  const { title, body } = req.body;
+  const newEntry = { title, body };
+  entries.push(newEntry);
+  res.status(201).json(newEntry);
+});
+
 export default router;

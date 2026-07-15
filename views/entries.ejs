@@ -3,9 +3,10 @@
   <head>
     <meta charset="UTF-8">
     <title>Entries</title>
+    <link rel="stylesheet" href="/style.css">
   </head>
   <body>
-    <h1>Entries</h1>
+    <%- include('partials/header') %>
     <ul>
       <% entries.forEach(entry => { %>
         <li><%= entry.title %></li>
