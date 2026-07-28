@@ -52,3 +52,5 @@ app.listen(PORT, "0.0.0.0", () => {
 // step three
 // checkpoint 1
 // checkpoint 2
+// checkpoint 3
+// BUG: off-by-one introduced here
