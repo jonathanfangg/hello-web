@@ -3,9 +3,14 @@ import morgan from "morgan";
 import pagesRouter from "./routes/pages.js";
 import entriesRouter from "./routes/entries.js";
 import apiRouter from "./routes/api.js";
+import mongoose from "mongoose";
 
 const app = express();
 const PORT = process.env.PORT || 3000;
+await mongoose.connect(
+  process.env.MONGODB_URI ||
+    "mongodb://dev:devpassword@mongo:27017/devdb?authSource=admin",
+);
 
 app.set("view engine", "ejs");
 app.set("views", "views");

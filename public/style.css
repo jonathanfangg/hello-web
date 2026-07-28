@@ -84,6 +84,14 @@ li {
   cursor: pointer;
 }
 
+.favorite-btn {
+  padding: 0.35rem 0.75rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background-color: white;
+  cursor: pointer;
+}
+
 .delete-btn:disabled {
   opacity: 0.5;
   cursor: not-allowed;

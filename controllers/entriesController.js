@@ -1,3 +1,4 @@
+import { isValidId } from "../repositories/entriesRepository.js";
 import * as entriesService from "../services/entriesService.js";
 
 export const index = async (req, res) => {
@@ -8,7 +9,12 @@ export const index = async (req, res) => {
 };
 
 export const show = async (req, res) => {
-  const result = await entriesService.getEntry(req.params.id);
+  const { id } = req.params;
+  if (!isValidId(id)) {
+    res.status(404).render("error");
+    return;
+  }
+  const result = await entriesService.getEntry(id);
   if (!result.ok) {
     res.status(result.error.status).render("error");
     return;
@@ -35,9 +41,9 @@ export const createClassic = async (req, res) => {
 };
 
 export const update = async (req, res) => {
-  const id = parseInt(req.params.id);
-  if (Number.isNaN(id)) {
-    res.status(400).json({ error: "id must be a number" });
+  const { id } = req.params;
+  if (!isValidId(id)) {
+    res.status(400).json({ error: "id must be a valid id" });
     return;
   }
   const result = await entriesService.updateEntry(id, req.body);
@@ -49,9 +55,9 @@ export const update = async (req, res) => {
 };
 
 export const destroy = async (req, res) => {
-  const id = parseInt(req.params.id);
-  if (Number.isNaN(id)) {
-    res.status(400).json({ error: "id must be a number" });
+  const { id } = req.params;
+  if (!isValidId(id)) {
+    res.status(400).json({ error: "id must be a valid id" });
     return;
   }
   const result = await entriesService.deleteEntry(id);
@@ -60,4 +66,18 @@ export const destroy = async (req, res) => {
     return;
   }
   res.status(204).send();
+};
+
+export const favorite = async (req, res) => {
+  const { id } = req.params;
+  if (!isValidId(id)) {
+    res.status(400).json({ error: "id must be a valid id" });
+    return;
+  }
+  const result = await entriesService.toggleFavorite(id);
+  if (!result.ok) {
+    res.status(result.error.status).json({ error: result.error.message });
+    return;
+  }
+  res.status(200).json(result.value);
 };

@@ -22,10 +22,10 @@ form.addEventListener("submit", async (event) => {
   const saved = await response.json();
 
   const item = document.createElement("li");
-  item.dataset.id = list.children.length;
+  item.dataset.id = saved.id;
   item.dataset.title = saved.title;
   item.dataset.body = saved.body;
-  item.innerHTML = `<span class="entry-display"><strong>${saved.title}:</strong> ${saved.body}</span><button class="edit-btn" type="button">Edit</button><button class="delete-btn" type="button">Delete</button>`;
+  item.innerHTML = `<span class="entry-display"><strong>${saved.title}:</strong> ${saved.body}</span><button class="favorite-btn" type="button">☆</button><button class="edit-btn" type="button">Edit</button><button class="delete-btn" type="button">Delete</button>`;
   list.append(item);
 
   form.reset();
@@ -33,7 +33,9 @@ form.addEventListener("submit", async (event) => {
 
 const startEdit = (item) => {
   const display = item.querySelector(".entry-display");
-  const buttons = item.querySelectorAll(".edit-btn, .delete-btn");
+  const buttons = item.querySelectorAll(
+    ".favorite-btn, .edit-btn, .delete-btn",
+  );
 
   const editForm = document.createElement("form");
   editForm.className = "edit-form";
@@ -90,6 +92,18 @@ const startEdit = (item) => {
 };
 
 list.addEventListener("click", async (event) => {
+  if (event.target.matches(".favorite-btn")) {
+    const button = event.target;
+    const item = button.closest("li");
+    const response = await fetch(`/entries/${item.dataset.id}/favorite`, {
+      method: "PATCH",
+    });
+    if (!response.ok) return;
+    const saved = await response.json();
+    button.textContent = saved.favorite ? "★" : "☆";
+    return;
+  }
+
   if (event.target.matches(".edit-btn")) {
     startEdit(event.target.closest("li"));
     return;
