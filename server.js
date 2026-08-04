@@ -4,9 +4,14 @@ import pagesRouter from "./routes/pages.js";
 import entriesRouter from "./routes/entries.js";
 import apiRouter from "./routes/api.js";
 import mongoose from "mongoose";
+import cookieParser from "cookie-parser";
+import authRouter from "./routes/auth.js";
+import { attachUser } from "./middleware/attachUser.js";
 
 const app = express();
 const PORT = process.env.PORT || 3000;
+const SESSION_SECRET =
+  process.env.SESSION_SECRET || "dev-secret-change-in-production";
 await mongoose.connect(
   process.env.MONGODB_URI ||
     "mongodb://dev:devpassword@mongo:27017/devdb?authSource=admin",
@@ -25,7 +30,10 @@ app.use((req, res, next) => {
 });
 
 app.use(morgan("dev"));
+app.use(cookieParser(SESSION_SECRET));
+app.use(attachUser);
 
+app.use(authRouter);
 app.use("/entries", entriesRouter);
 app.use("/api", apiRouter);
 app.use("/", pagesRouter);
