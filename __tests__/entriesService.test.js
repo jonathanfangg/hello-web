@@ -20,7 +20,10 @@ test("createEntry rejects a missing title", async () => {
 });
 
 test("createEntry saves a valid entry and returns its DTO", async () => {
-  const result = await createEntry({ title: "Groceries", body: "Milk, eggs" });
+  const result = await createEntry(
+    { title: "Groceries", body: "Milk, eggs" },
+    { id: "actor-id" },
+  );
   expect(result.ok).toBe(true);
   expect(result.value).toEqual({
     id: "fake-id",

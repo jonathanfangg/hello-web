@@ -6,6 +6,7 @@ import apiRouter from "./routes/api.js";
 import mongoose from "mongoose";
 import cookieParser from "cookie-parser";
 import authRouter from "./routes/auth.js";
+import adminRouter from "./routes/admin.js";
 import { attachUser } from "./middleware/attachUser.js";
 
 const app = express();
@@ -34,6 +35,7 @@ app.use(cookieParser(SESSION_SECRET));
 app.use(attachUser);
 
 app.use(authRouter);
+app.use("/admin", adminRouter);
 app.use("/entries", entriesRouter);
 app.use("/api", apiRouter);
 app.use("/", pagesRouter);
